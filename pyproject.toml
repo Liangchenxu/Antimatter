@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "antimatter-rocm"
+version = "0.3.0"
+description = "Antimatter: 面向 AMD Radeon Pro W7900 (48GB VRAM, RDNA 3 / gfx1100) 的极限显存 Triton 算子自动调优、Roofline 带宽压测与 Wave32 跨架构差分模糊测试引擎"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Liang Chenxu (ASYS Tech)", email = "lcx1479632@gmail.com"}
+]
+keywords = [
+    "amd",
+    "rocm",
+    "rdna3",
+    "gfx1100",
+    "w7900",
+    "triton",
+    "autotune",
+    "roofline",
+    "differential-fuzzing",
+    "wave32",
+    "flash-attention",
+    "paged-attention",
+    "xerj",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: System :: Benchmark",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch>=2.3.0",
+    "triton>=2.3.0",
+]
+viz = [
+    "matplotlib>=3.7.0",
+    "pandas>=2.0.0",
+]
+dev = [
+    "pytest>=7.4.0",
+]
+all = [
+    "antimatter-rocm[gpu,viz,dev]",
+]
+
+[project.scripts]
+antimatter = "antimatter.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Liangchenxu/Antimatter"
+Repository = "https://github.com/Liangchenxu/Antimatter"
+Documentation = "https://github.com/Liangchenxu/Antimatter#readme"
+"Bug Tracker" = "https://github.com/Liangchenxu/Antimatter/issues"
+"PyPI Package" = "https://pypi.org/project/antimatter-rocm/"
+"XERJ Corpus Hub" = "https://hub.xerj.org/contributors/Liangchenxu"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["antimatter*"]
+exclude = ["_ref*", "tests*", "scripts*", "results*", "corpus*", "docs*", "dist*", "build*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q --tb=short"

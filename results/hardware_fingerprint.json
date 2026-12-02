@@ -1,0 +1,60 @@
+{
+  "schema_version": "antimatter.hardware_fingerprint.v1",
+  "collected_at_unix": 1796180818.3041444,
+  "host": {
+    "hostname": "j-k76gtkxruy76gjlnr7fyatcqno",
+    "platform": "Linux-6.8.0-142-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3 (main, Jul 15 2026, 23:46:41) [GCC 13.3.0]",
+    "cpu_count": 128
+  },
+  "rocm": {
+    "version_file": "",
+    "rocm_smi_product": "============================ ROCm System Management Interface ============================\n========================================= VBIOS ==========================================\nGPU[0]\t\t: VBIOS version: 113-D7070910-100\n==========================================================================================\n================================== Memory Usage (Bytes) ==================================\nGPU[0]\t\t: VRAM Total Memory (B): 51522830336\nGPU[0]\t\t: VRAM Total Used Memory (B): 26759168\n==========================================================================================\n====================================== Product Info ======================================\nGPU[0]\t\t: Card Series: \t\tAMD Radeon Graphics\nGPU[0]\t\t: Card Model: \t\t0x744b\nGPU[0]\t\t: Card Vendor: \t\t0x1002\nGPU[0]\t\t: Card SKU: \t\tD7070910\nGPU[0]\t\t: Subsystem ID: \t0x0e0c\nGPU[0]\t\t: Device Rev: \t\t0x00\nGPU[0]\t\t: Node ID: \t\t7\nGPU[0]\t\t: GUID: \t\t25277\nGPU[0]\t\t: GFX Version: \t\tgfx1100\n==========================================================================================\n================================== End of ROCm SMI Log ===================================",
+    "rocminfo_excerpt": "Name:                    AMD EPYC 9334 32-Core Processor    \n  Marketing Name:          AMD EPYC 9334 32-Core Processor    \n  Vendor Name:             CPU                                \n  Device Type:             CPU                                \n  Cache Info:              \n  Cacheline Size:          64(0x40)                           \n  Max Clock Freq. (MHz):   0                                  \n  Compute Unit:            64                                 \n  Name:                    AMD EPYC 9334 32-Core Processor    \n  Marketing Name:          AMD EPYC 9334 32-Core Processor    \n  Vendor Name:             CPU                                \n  Device Type:             CPU                                \n  Cache Info:              \n  Cacheline Size:          64(0x40)                           \n  Max Clock Freq. (MHz):   0                                  \n  Compute Unit:            64                                 \n  Name:                    gfx1100                            \n  Marketing Name:          AMD Radeon Pro W7900D              \n  Vendor Name:             AMD                                \n  Device Type:             GPU                                \n  Cache Info:              \n  Cacheline Size:          128(0x80)                          \n  Max Clock Freq. (MHz):   1760                               \n  Compute Unit:            96                                 \n  Wavefront Size:          32(0x20)                           \n      Name:                    amdgcn-amd-amdhsa--gfx1100         \n      Name:                    amdgcn-amd-amdhsa--gfx11-generic"
+  },
+  "software": {
+    "torch": "2.12.0+rocm7.14.1",
+    "triton": "3.8.0",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.1",
+    "pandas": "3.0.5"
+  },
+  "gpu": {
+    "name": "AMD Radeon Pro W7900D",
+    "gcnArchName": "gfx1100",
+    "hip_version": "7.14.60850",
+    "cuda_version": null,
+    "multi_processor_count": 48,
+    "warp_size": 32,
+    "total_memory_bytes": 51522830336,
+    "total_memory_gib": 47.984,
+    "free_memory_gib": 47.902,
+    "major": 11,
+    "minor": 0
+  },
+  "triton": {
+    "version": "3.8.0",
+    "backend": "hip",
+    "arch": "gfx1100",
+    "warp_size": 32,
+    "repr": "GPUTarget(backend='hip', arch='gfx1100', warp_size=32)"
+  },
+  "theoretical_w7900_spec": {
+    "product_name": "AMD Radeon PRO W7900",
+    "arch": "gfx1100",
+    "microarchitecture": "RDNA 3 (Navi 31)",
+    "compute_units": 96,
+    "wavefront_size": 32,
+    "lds_per_cu_bytes": 65536,
+    "vram_capacity_gb": 48,
+    "memory_bus_width_bit": 384,
+    "memory_type": "GDDR6 ECC",
+    "peak_memory_bandwidth_gbs": 864.0,
+    "infinity_cache_mb": 96,
+    "peak_fp32_tflops": 61.3,
+    "peak_fp16_tflops": 122.6,
+    "peak_fp16_wmma_tflops": 122.6,
+    "tdp_watts": 295
+  }
+}

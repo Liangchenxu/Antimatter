@@ -1,0 +1,65 @@
+# 参考源码目录（严禁提交）
+_ref/
+/.xerjignore
+
+# Python 编译与打包产物
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# 虚拟环境
+.venv/
+venv/
+ENV/
+env/
+
+# 测试与缓存
+.pytest_cache/
+.pytest_tmp/
+.tmp/
+.mplconfig/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# 临时日志与大体积中间缓存
+*.log
+*.tmp
+*.zip
+.triton/
+triton_cache/
+.cache/
+
+# 密钥与本地环境配置
+.env
+.env.local
+*.pem
+*.key
+
+# IDE 与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,18 @@
+phase,engine,seq_len,batch_size,vram_pressure_target_gb,vram_used_actual_gb,peak_vram_delta_mb,pressure_level,p50_ms,p95_ms,p99_ms,p999_ms,throughput_tok_s,temperature_c,power_w,sclk_mhz,status,error
+prefill,antimatter_fused,4096,1,0.0,1.863,672.0,low,37.8102,38.4817,38.6744,38.6744,108330.6,40.0,66.0,0.0,ok,
+prefill,pytorch_eager,4096,1,0.0,2.701,1200.0,low,43.554,43.8527,44.0839,44.0839,94044.2,47.0,66.0,0.0,ok,
+prefill,torch_compile,4096,1,0.0,1.692,288.0,low,37.8974,38.5419,38.772,38.772,108081.3,41.0,61.0,0.0,ok,
+prefill,antimatter_fused,8192,1,0.0,2.656,1280.0,low,79.299,79.6042,79.6172,79.6172,103305.2,46.0,64.0,0.0,ok,
+prefill,pytorch_eager,8192,1,0.0,4.156,2400.0,low,90.2938,90.8936,91.0927,91.0927,90726.0,53.0,65.0,0.0,ok,
+prefill,torch_compile,8192,1,0.0,2.119,576.0,low,79.3424,79.9705,80.6173,80.6173,103248.7,46.0,63.0,0.0,ok,
+prefill,antimatter_fused,16384,1,0.0,4.067,2560.0,low,179.0538,179.7214,180.5329,180.5329,91503.2,58.0,62.0,0.0,ok,
+prefill,pytorch_eager,16384,1,0.0,7.067,4800.0,low,202.8727,203.6631,203.7796,203.7796,80760.0,59.0,62.0,0.0,ok,
+prefill,torch_compile,16384,1,0.0,2.91,1152.0,low,181.8937,182.6389,183.3175,183.3175,90074.6,61.0,60.0,0.0,ok,
+decode_pressure,antimatter_fused,32768,8,8.0,8.004,2.2,low,3.7931,3.8275,3.8368,3.8519,2109.1,53.0,58.0,0.0,ok,
+decode_pressure,pytorch_eager,32768,8,8.0,10.24,2052.23,low,93.9257,94.0023,94.0554,94.0554,85.2,54.0,65.0,0.0,ok,
+decode_pressure,antimatter_fused,32768,8,24.0,24.0,2.2,medium,3.7992,3.8279,3.8407,3.9184,2105.7,53.0,64.0,0.0,ok,
+decode_pressure,pytorch_eager,32768,8,24.0,26.19,2052.23,medium,93.8808,93.9366,93.9863,93.9863,85.2,55.0,66.0,0.0,ok,
+decode_pressure,antimatter_fused,32768,8,38.0,38.0,2.2,high,3.8033,3.8351,3.8569,4.0806,2103.5,53.0,64.0,0.0,ok,
+decode_pressure,pytorch_eager,32768,8,38.0,40.19,2052.23,high,93.9303,93.9634,93.985,93.985,85.2,55.0,61.0,0.0,ok,
+decode_pressure,antimatter_fused,32768,8,46.2,46.201,2.2,critical,3.7937,3.8284,3.8725,3.909,2108.8,53.0,66.0,0.0,ok,
+decode_pressure,pytorch_eager,32768,8,46.2,47.701,0.0,critical,0.0,0.0,0.0,0.0,0.0,,,,error,"CUDA out of memory. Tried to allocate 512.00 MiB. GPU 0 has a total capacity of 47.98 GiB of which 290.00 MiB is free. Of the allocated memory 47.19 GiB is allocated by PyTorch, and 11.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"

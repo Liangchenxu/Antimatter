@@ -1,0 +1,258 @@
+{
+  "schema_version": "xerj.corpus.manifest.v1",
+  "corpus_id": "CORPUS LIANGCHENXU--ANTIMATTER",
+  "project": {
+    "name": "Antimatter",
+    "package": "antimatter-rocm",
+    "version": "0.3.0",
+    "contributor": "Liangchenxu",
+    "contributor_url": "https://hub.xerj.org/contributors/Liangchenxu",
+    "repository": "https://github.com/Liangchenxu/Antimatter",
+    "license": "MIT"
+  },
+  "target_hardware": {
+    "gpu_model": "AMD Radeon PRO W7900",
+    "vram_gb": 48,
+    "arch": "gfx1100",
+    "wavefront": "Wave32",
+    "probed_fingerprint": {
+      "gpu": {
+        "name": "AMD Radeon Pro W7900D",
+        "gcnArchName": "gfx1100",
+        "hip_version": "7.14.60850",
+        "cuda_version": null,
+        "multi_processor_count": 48,
+        "warp_size": 32,
+        "total_memory_bytes": 51522830336,
+        "total_memory_gib": 47.984,
+        "free_memory_gib": 47.902,
+        "major": 11,
+        "minor": 0
+      },
+      "triton": {
+        "version": "3.8.0",
+        "backend": "hip",
+        "arch": "gfx1100",
+        "warp_size": 32,
+        "repr": "GPUTarget(backend='hip', arch='gfx1100', warp_size=32)"
+      },
+      "rocm_version": "",
+      "software": {
+        "torch": "2.12.0+rocm7.14.1",
+        "triton": "3.8.0",
+        "numpy": "2.5.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.1",
+        "pandas": "3.0.5"
+      }
+    }
+  },
+  "generated_at_unix": 1796185875.3992014,
+  "reproducibility": {
+    "probe_cmd": "antimatter probe --out results/hardware_fingerprint.json",
+    "roofline_cmd": "antimatter roofline --out-dir results",
+    "autotune_cmd": "antimatter autotune --out-dir results",
+    "frontier_cmd": "antimatter frontier --out-dir results",
+    "isa_profile_cmd": "antimatter isa-profile --corpus-dir corpus --results-dir results",
+    "e2e_cmd": "antimatter e2e --out-dir results --thermal-seconds 35",
+    "extreme_v030_cmd": "antimatter extreme-v030 --results-dir results --corpus-dir corpus",
+    "fuzz_cmd": "antimatter fuzz --out-dir corpus --cases-per-op 210 --seed 20261202 --tag v020",
+    "plot_cmd": "antimatter plot --results-dir results --corpus-dir corpus",
+    "verify_cmd": "antimatter verify --repo-root ."
+  },
+  "artifact_count": 31,
+  "artifacts": [
+    {
+      "group": "results",
+      "path": "results/autotune_bandwidth_gfx1100_48g.csv",
+      "size_bytes": 6438,
+      "sha256": "b95093c956a70ae1c4ac69d0f144df6c9f097189e51af3ec35c2003e769c3a74"
+    },
+    {
+      "group": "results",
+      "path": "results/best_configs_gfx1100_48g.json",
+      "size_bytes": 11560,
+      "sha256": "1ce43ef1cb76b9fb2e74bf543f2307fa73d84be9ed39d641c7d4d8532bd02076"
+    },
+    {
+      "group": "results",
+      "path": "results/best_configs_v020_gfx1100_48g.json",
+      "size_bytes": 8397,
+      "sha256": "2a45e4f5024d87e79358a3c82c1b1d134587bb4a1466413c65b5911bbafd20ff"
+    },
+    {
+      "group": "results",
+      "path": "results/extreme_v030_gfx1100_48g.csv",
+      "size_bytes": 4399,
+      "sha256": "a092b89bb2443bd98fc8f8a21c11fe8f6f65245bc91b53692993996cd4b16124"
+    },
+    {
+      "group": "results",
+      "path": "results/fig10_v030_128k_lmhead_hipgraph_gfx1100.png",
+      "size_bytes": 271993,
+      "sha256": "02968a6f88c3538fedf2bfe6decf350705c396afd3d450479bc09158f6e87261"
+    },
+    {
+      "group": "results",
+      "path": "results/fig1_roofline_infinity_cache_gfx1100.png",
+      "size_bytes": 314066,
+      "sha256": "3c6b59cd58beec673741c5856742f0bae9b4a8dc4c7025ec6ed00e97d3d263fe"
+    },
+    {
+      "group": "results",
+      "path": "results/fig2_vram_pressure_48g_gfx1100.png",
+      "size_bytes": 185012,
+      "sha256": "7bd6fe715251b9e15e382d87f194351ce22664e3b299acb8dea34aa42b501441"
+    },
+    {
+      "group": "results",
+      "path": "results/fig3_autotune_speedup_256k_gfx1100.png",
+      "size_bytes": 317266,
+      "sha256": "22a1cf40d4eb8593d00d586299d0144a7639fb1f2f267c8a3b750d09bc30930e"
+    },
+    {
+      "group": "results",
+      "path": "results/fig4_wave32_fuzz_summary_gfx1100.png",
+      "size_bytes": 228918,
+      "sha256": "6843c28622c3bf509debe8acce56bb3e52c39ed9b609dbf77cf549257b369980"
+    },
+    {
+      "group": "results",
+      "path": "results/fig5_isa_spill_wmma_gfx1100.png",
+      "size_bytes": 456701,
+      "sha256": "d80e942c23529a1aa20f59513f269b825cf33274c90f80bc9aab9d8c009ac44e"
+    },
+    {
+      "group": "results",
+      "path": "results/fig6_frontier_1m_152k_vram_wall_gfx1100.png",
+      "size_bytes": 316791,
+      "sha256": "e331914dc186dd09dfa49e64c81928d59faa7e941943eee59bbaa17c45fcdae1"
+    },
+    {
+      "group": "results",
+      "path": "results/fig7_transformer_e2e_46g_gfx1100.png",
+      "size_bytes": 417340,
+      "sha256": "bb8153877bdaa66e88423611aecdb0415a2d96748142cd245280874c32def489"
+    },
+    {
+      "group": "results",
+      "path": "results/fig8_fuzz_2000_fwd_bwd_heatmap_gfx1100.png",
+      "size_bytes": 350443,
+      "sha256": "874233cefa0dbb5fd4a36ca2169ddc06ccec241840784e91511da4a2fe1f33b2"
+    },
+    {
+      "group": "results",
+      "path": "results/fig9_v030_gqa_flashv3_leap_gfx1100.png",
+      "size_bytes": 342380,
+      "sha256": "96d3d62f4ad58b0423d5bf5a3c5afaf90d436d4f2a3583ade0f066ba018f529e"
+    },
+    {
+      "group": "results",
+      "path": "results/frontier_v020_gfx1100_48g.csv",
+      "size_bytes": 4360,
+      "sha256": "887c1b83f7ded32cb571ca4f376ec52ca8b46fa2d1243da8e9481b6288315129"
+    },
+    {
+      "group": "results",
+      "path": "results/hardware_fingerprint.json",
+      "size_bytes": 4440,
+      "sha256": "389069277cc33f2b2c6550897b481da4e02a7e92858c6490a3eaddf4e5a288ea"
+    },
+    {
+      "group": "results",
+      "path": "results/isa_profile_summary_gfx1100.json",
+      "size_bytes": 7235,
+      "sha256": "fd9b0139029f0d0f4af37cbaa73e790bd8e69bdfd4bdb45c3fe62a4d5cc0d52d"
+    },
+    {
+      "group": "results",
+      "path": "results/isa_v030_vs_v020_gfx1100.json",
+      "size_bytes": 6025,
+      "sha256": "b5b5185b7e4042c4c2cd01f55414e3b3feb06921d670e81720746680d7b85718"
+    },
+    {
+      "group": "results",
+      "path": "results/roofline_bandwidth_gfx1100_48g.csv",
+      "size_bytes": 4745,
+      "sha256": "a368426d5d226f40152a68b6e15061365300e534912d3f227b6188b7deecbc8a"
+    },
+    {
+      "group": "results",
+      "path": "results/roofline_bandwidth_gfx1100_48g.json",
+      "size_bytes": 20411,
+      "sha256": "6740a3a1739d281bf35531d99fde96a69c5a65080adb84314f42c57faf6bf6a1"
+    },
+    {
+      "group": "results",
+      "path": "results/thermal_steady_state_gfx1100.csv",
+      "size_bytes": 965,
+      "sha256": "9b0931065ab17dea2669c5aaf9dee62a0064fae5af0325dc60d7166f12f3812e"
+    },
+    {
+      "group": "results",
+      "path": "results/transformer_e2e_46g_gfx1100.csv",
+      "size_bytes": 2622,
+      "sha256": "1392fe6f5513dd142c05ee21d15095f1d387fb8f7c9563e7b1fbee31dd50c2a9"
+    },
+    {
+      "group": "corpus",
+      "path": "corpus/edge_cases_gfx1100.jsonl",
+      "size_bytes": 51032,
+      "sha256": "547c3c22b117440a1f6c078d1168aabadd3cb52361dd3b717bcb1e022c57017b",
+      "line_count": 61
+    },
+    {
+      "group": "corpus",
+      "path": "corpus/edge_cases_v020_gfx1100.jsonl",
+      "size_bytes": 381363,
+      "sha256": "8d7350da537b7de46aed2d52934fa3a570f65f6f0237c35640022d1257c3ef4d",
+      "line_count": 445
+    },
+    {
+      "group": "corpus",
+      "path": "corpus/fuzz_all_cases_gfx1100.jsonl",
+      "size_bytes": 325646,
+      "sha256": "c4e4862e803f6b608447f7fbf94322c4c2805e213d38486125a6147a34cfd1c9",
+      "line_count": 400
+    },
+    {
+      "group": "corpus",
+      "path": "corpus/fuzz_all_cases_v020_gfx1100.jsonl",
+      "size_bytes": 1910586,
+      "sha256": "e54523deeb97dce9a29842cef2388b0fcbaa613f80f4239e58cd8f1df3c59c25",
+      "line_count": 2255
+    },
+    {
+      "group": "corpus",
+      "path": "corpus/fuzz_summary_gfx1100.json",
+      "size_bytes": 1349,
+      "sha256": "849a597f1d20e1149bebaeca59c10965d18b5dae086688b2d4644e6b57e37ac4"
+    },
+    {
+      "group": "corpus",
+      "path": "corpus/fuzz_summary_v020_gfx1100.json",
+      "size_bytes": 4401,
+      "sha256": "331cde053b67c68ca61a8513f0a07a4717255331f1c41241fa2034c2b2c442b5"
+    },
+    {
+      "group": "corpus",
+      "path": "corpus/fuzz_v030_new_ops_gfx1100.jsonl",
+      "size_bytes": 52875,
+      "sha256": "74103292fbf8e05887d8077ba6952ebfd51b5097d40eb95c6e29ae682fc7c05f",
+      "line_count": 240
+    },
+    {
+      "group": "corpus",
+      "path": "corpus/fuzz_v030_summary_gfx1100.json",
+      "size_bytes": 819,
+      "sha256": "44343d282f5c62115629c9b0d874071d32f89bd5fe5f8b6acd79f1349dde7a1f"
+    },
+    {
+      "group": "corpus",
+      "path": "corpus/isa_profile_gfx1100.jsonl",
+      "size_bytes": 21434,
+      "sha256": "4f38d0514558a21bde297482917e8fc5f61abf95d61e28335668bb0d11ee8650",
+      "line_count": 27
+    }
+  ]
+}

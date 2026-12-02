@@ -1,0 +1,21 @@
+# Antimatter PyPI sdist 显式白名单与大文件/临时文件严格排除规则
+include LICENSE
+include README.md
+include pyproject.toml
+recursive-include antimatter *.py
+
+# 严格排除参考仓库、科研大图、压测大语料、本地缓存与归档压缩包
+prune _ref
+prune results
+prune corpus
+prune docs
+prune scripts
+prune tests
+prune dist
+prune build
+prune .github
+prune .tmp
+prune .mplconfig
+prune .pytest_cache
+prune .pytest_tmp
+global-exclude *.zip *.tar *.gz *.log *.tmp *.pyc *.pyo __pycache__ .DS_Store Thumbs.db

@@ -1,0 +1,333 @@
+{
+  "schema_version": "antimatter.best_configs.v2",
+  "target_arch": "gfx1100",
+  "target_gpu": "AMD Radeon Pro W7900D",
+  "generated_at_unix": 1796183174.8979933,
+  "flash_attention_deep": {
+    "flash_deep_B1_H8_S8192_D128_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_M": 64,
+          "BLOCK_N": 32,
+          "waves_per_eu": 1,
+          "matrix_instr_nonkdim": 16
+        },
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "triton_tflops": 45.29,
+      "sdpa_tflops": 42.61,
+      "speedup_vs_sdpa": 1.0627
+    },
+    "flash_deep_B1_H8_S16384_D128_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_M": 64,
+          "BLOCK_N": 32,
+          "waves_per_eu": 1,
+          "matrix_instr_nonkdim": 16
+        },
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "triton_tflops": 48.25,
+      "sdpa_tflops": 47.18,
+      "speedup_vs_sdpa": 1.0226
+    },
+    "flash_deep_B1_H8_S32768_D128_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_M": 64,
+          "BLOCK_N": 32,
+          "waves_per_eu": 1,
+          "matrix_instr_nonkdim": 16
+        },
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "triton_tflops": 50.82,
+      "sdpa_tflops": 48.65,
+      "speedup_vs_sdpa": 1.0445
+    },
+    "flash_deep_B1_H4_S65536_D128_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_M": 64,
+          "BLOCK_N": 32,
+          "waves_per_eu": 1,
+          "matrix_instr_nonkdim": 16
+        },
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "triton_tflops": 49.72,
+      "sdpa_tflops": 49.04,
+      "speedup_vs_sdpa": 1.0138
+    }
+  },
+  "swiglu": {
+    "swiglu_S32768_D14336_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_N": 2048,
+          "waves_per_eu": 2
+        },
+        "num_warps": 8,
+        "num_stages": 1,
+        "waves_per_eu": null
+      },
+      "triton_ms": 4.0563,
+      "eager_ms": 24.5262,
+      "speedup": 6.046,
+      "effective_bw_gbs": 694.86
+    },
+    "swiglu_S65536_D14336_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_N": 2048,
+          "waves_per_eu": 2
+        },
+        "num_warps": 8,
+        "num_stages": 1,
+        "waves_per_eu": null
+      },
+      "triton_ms": 8.2391,
+      "eager_ms": 49.1016,
+      "speedup": 5.96,
+      "effective_bw_gbs": 684.19
+    },
+    "swiglu_S131072_D14336_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_N": 2048,
+          "waves_per_eu": 2
+        },
+        "num_warps": 8,
+        "num_stages": 1,
+        "waves_per_eu": null
+      },
+      "triton_ms": 16.4246,
+      "eager_ms": 98.2725,
+      "speedup": 5.983,
+      "effective_bw_gbs": 686.43
+    },
+    "swiglu_S262144_D14336_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_N": 2048,
+          "waves_per_eu": 2
+        },
+        "num_warps": 8,
+        "num_stages": 1,
+        "waves_per_eu": null
+      },
+      "triton_ms": 32.6091,
+      "eager_ms": 0.0,
+      "speedup": null,
+      "effective_bw_gbs": 691.48
+    }
+  },
+  "online_cross_entropy_152k": {
+    "ce_152k_M2048_V152064_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_V": 4096,
+          "waves_per_eu": 1
+        },
+        "num_warps": 8,
+        "num_stages": 2,
+        "waves_per_eu": null
+      },
+      "triton_ms": 0.7993,
+      "eager_ms": 6.513,
+      "triton_peak_delta_mb": 0.02,
+      "eager_peak_delta_mb": 2376.01,
+      "effective_bw_gbs": 779.25,
+      "eager_oom": false
+    },
+    "ce_152k_M4096_V152064_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_V": 4096,
+          "waves_per_eu": 1
+        },
+        "num_warps": 8,
+        "num_stages": 2,
+        "waves_per_eu": null
+      },
+      "triton_ms": 1.5464,
+      "eager_ms": 13.0254,
+      "triton_peak_delta_mb": 0.03,
+      "eager_peak_delta_mb": 4752.02,
+      "effective_bw_gbs": 805.57,
+      "eager_oom": false
+    },
+    "ce_152k_M8192_V152064_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_V": 4096,
+          "waves_per_eu": 1
+        },
+        "num_warps": 8,
+        "num_stages": 2,
+        "waves_per_eu": null
+      },
+      "triton_ms": 3.025,
+      "eager_ms": 26.0196,
+      "triton_peak_delta_mb": 0.06,
+      "eager_peak_delta_mb": 9504.03,
+      "effective_bw_gbs": 823.62,
+      "eager_oom": false
+    },
+    "ce_152k_M16384_V152064_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_V": 4096,
+          "waves_per_eu": 1
+        },
+        "num_warps": 8,
+        "num_stages": 2,
+        "waves_per_eu": null
+      },
+      "triton_ms": 7.243,
+      "eager_ms": 51.9193,
+      "triton_peak_delta_mb": 0.12,
+      "eager_peak_delta_mb": 19008.06,
+      "effective_bw_gbs": 687.97,
+      "eager_oom": false
+    },
+    "ce_152k_M32768_V152064_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_V": 4096,
+          "waves_per_eu": 1
+        },
+        "num_warps": 8,
+        "num_stages": 2,
+        "waves_per_eu": null
+      },
+      "triton_ms": 14.478,
+      "eager_ms": 103.9648,
+      "triton_peak_delta_mb": 0.25,
+      "eager_peak_delta_mb": 38016.13,
+      "effective_bw_gbs": 688.35,
+      "eager_oom": false
+    },
+    "ce_152k_M65536_V152064_fp16": {
+      "best_config": {
+        "kwargs": {
+          "BLOCK_V": 4096,
+          "waves_per_eu": 1
+        },
+        "num_warps": 8,
+        "num_stages": 2,
+        "waves_per_eu": null
+      },
+      "triton_ms": 28.7454,
+      "eager_ms": 0.0,
+      "triton_peak_delta_mb": 0.5,
+      "eager_peak_delta_mb": -1.0,
+      "effective_bw_gbs": 693.39,
+      "eager_oom": true
+    }
+  },
+  "splitk_flash_decoding": {
+    "splitk_fp16_B1_CTX65536_S32": {
+      "num_splits": 32,
+      "splitk_ms": 0.8616,
+      "single_split_ms": 4.0681,
+      "speedup_vs_single": 4.722,
+      "effective_bw_gbs": 311.59
+    },
+    "splitk_fp16_B1_CTX131072_S32": {
+      "num_splits": 32,
+      "splitk_ms": 1.6531,
+      "single_split_ms": 8.0365,
+      "speedup_vs_single": 4.862,
+      "effective_bw_gbs": 324.78
+    },
+    "splitk_fp16_B1_CTX262144_S64": {
+      "num_splits": 64,
+      "splitk_ms": 2.9685,
+      "single_split_ms": 16.0776,
+      "speedup_vs_single": 5.416,
+      "effective_bw_gbs": 361.72
+    },
+    "splitk_fp16_B4_CTX131072_S32": {
+      "num_splits": 32,
+      "splitk_ms": 5.7903,
+      "single_split_ms": 8.4127,
+      "speedup_vs_single": 1.453,
+      "effective_bw_gbs": 370.89
+    },
+    "splitk_fp16_B8_CTX131072_S16": {
+      "num_splits": 16,
+      "splitk_ms": 14.8244,
+      "single_split_ms": 9.7694,
+      "speedup_vs_single": 0.659,
+      "effective_bw_gbs": 289.73
+    }
+  },
+  "int8_paged_1m": {
+    "int8_paged_B1_CTX524288_S64": {
+      "batch_size": 1,
+      "context_len": 524288,
+      "num_splits": 64,
+      "actual_vram_gib": 1.455,
+      "fp16_equiv_kv_gib": 2.0,
+      "triton_ms": 4.9932,
+      "effective_bw_gbs": 218.41,
+      "fp16_would_oom_48g": false
+    },
+    "int8_paged_B8_CTX524288_S32": {
+      "batch_size": 8,
+      "context_len": 524288,
+      "num_splits": 32,
+      "actual_vram_gib": 8.584,
+      "fp16_equiv_kv_gib": 16.0,
+      "triton_ms": 39.5374,
+      "effective_bw_gbs": 220.66,
+      "fp16_would_oom_48g": false
+    },
+    "int8_paged_B1_CTX1048576_S64": {
+      "batch_size": 1,
+      "context_len": 1048576,
+      "num_splits": 64,
+      "actual_vram_gib": 2.471,
+      "fp16_equiv_kv_gib": 4.0,
+      "triton_ms": 9.7734,
+      "effective_bw_gbs": 223.16,
+      "fp16_would_oom_48g": false
+    },
+    "int8_paged_B8_CTX1048576_S32": {
+      "batch_size": 8,
+      "context_len": 1048576,
+      "num_splits": 32,
+      "actual_vram_gib": 16.707,
+      "fp16_equiv_kv_gib": 32.0,
+      "triton_ms": 81.6421,
+      "effective_bw_gbs": 213.72,
+      "fp16_would_oom_48g": false
+    },
+    "int8_paged_B16_CTX1048576_S32": {
+      "batch_size": 16,
+      "context_len": 1048576,
+      "num_splits": 32,
+      "actual_vram_gib": 32.99,
+      "fp16_equiv_kv_gib": 64.0,
+      "triton_ms": 178.4574,
+      "effective_bw_gbs": 195.55,
+      "fp16_would_oom_48g": true
+    },
+    "int8_paged_B20_CTX1048576_S32": {
+      "batch_size": 20,
+      "context_len": 1048576,
+      "num_splits": 32,
+      "actual_vram_gib": 41.107,
+      "fp16_equiv_kv_gib": 80.0,
+      "triton_ms": 238.1811,
+      "effective_bw_gbs": 183.14,
+      "fp16_would_oom_48g": true
+    }
+  }
+}

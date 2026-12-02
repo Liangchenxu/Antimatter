@@ -1,0 +1,63 @@
+{
+  "schema_version": "antimatter.fuzz_summary.v1",
+  "generated_at_unix": 1796181198.127739,
+  "base_seed": 20261122,
+  "backend": "triton_gfx1100_wave32",
+  "total_cases": 400,
+  "edge_cases_captured": 61,
+  "verdict_counts": {
+    "PASS": 397,
+    "PRECISION_DRIFT": 3
+  },
+  "by_operator": {
+    "rmsnorm": {
+      "PASS": 100
+    },
+    "online_softmax": {
+      "PASS": 100
+    },
+    "rope": {
+      "PASS": 100
+    },
+    "flash_attention": {
+      "PASS": 47,
+      "PRECISION_DRIFT": 3
+    },
+    "paged_attention_decode": {
+      "PASS": 50
+    }
+  },
+  "by_category": {
+    "non_pow2_shape": {
+      "PASS": 101
+    },
+    "subnormal_float": {
+      "PASS": 101
+    },
+    "large_stride": {
+      "PASS": 99
+    },
+    "extreme_range": {
+      "PASS": 96,
+      "PRECISION_DRIFT": 3
+    }
+  },
+  "worst_abs_err_by_operator": {
+    "rmsnorm": 0.0019468354054197334,
+    "online_softmax": 0.00022263477063688697,
+    "rope": 0.0019433051347732544,
+    "flash_attention": 0.030660921355703863,
+    "paged_attention_decode": 0.023612357302937426
+  },
+  "worst_ulp_diff_by_operator": {
+    "rmsnorm": 3,
+    "online_softmax": 99,
+    "rope": 3615,
+    "flash_attention": 2125,
+    "paged_attention_decode": 1
+  },
+  "artifacts": {
+    "all_cases_jsonl": "fuzz_all_cases_gfx1100.jsonl",
+    "edge_cases_jsonl": "edge_cases_gfx1100.jsonl"
+  }
+}

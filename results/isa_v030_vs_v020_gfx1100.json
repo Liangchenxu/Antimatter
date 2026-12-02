@@ -1,0 +1,230 @@
+{
+  "schema_version": "antimatter.isa_v030.v1",
+  "arch": "gfx1100",
+  "flash_v3_configs": [
+    {
+      "config_id": "v3_BM64_BN32_W4_S1_WPE1",
+      "config": {
+        "BLOCK_M": 64,
+        "BLOCK_N": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "waves_per_eu": 1
+      },
+      "isa": {
+        "vgpr_count": 256,
+        "sgpr_count": 54,
+        "lds_bytes": 16384,
+        "scratch_bytes": 68,
+        "n_spills_meta": 17,
+        "spill_load_insns": 8,
+        "spill_store_insns": 16,
+        "total_spill_insns": 24,
+        "wmma_insns": 64,
+        "ds_lds_insns": 168,
+        "global_mem_insns": 88,
+        "waitcnt_insns": 114,
+        "total_insns": 1798,
+        "wmma_ratio_pct": 3.56,
+        "wavefront_size": 32,
+        "theoretical_waves_per_simd": 5,
+        "occupancy_pct": 31.25,
+        "occupancy_limiter": "vgpr"
+      },
+      "median_ms": 9.1792,
+      "effective_tflops": 59.89
+    },
+    {
+      "config_id": "v3_BM64_BN32_W4_S1_WPE2",
+      "config": {
+        "BLOCK_M": 64,
+        "BLOCK_N": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "waves_per_eu": 2
+      },
+      "isa": {
+        "vgpr_count": 256,
+        "sgpr_count": 54,
+        "lds_bytes": 16384,
+        "scratch_bytes": 0,
+        "n_spills_meta": 0,
+        "spill_load_insns": 0,
+        "spill_store_insns": 0,
+        "total_spill_insns": 0,
+        "wmma_insns": 64,
+        "ds_lds_insns": 168,
+        "global_mem_insns": 88,
+        "waitcnt_insns": 112,
+        "total_insns": 1811,
+        "wmma_ratio_pct": 3.534,
+        "wavefront_size": 32,
+        "theoretical_waves_per_simd": 5,
+        "occupancy_pct": 31.25,
+        "occupancy_limiter": "vgpr"
+      },
+      "median_ms": 9.8028,
+      "effective_tflops": 56.08
+    },
+    {
+      "config_id": "v3_BM64_BN64_W4_S1_WPE1",
+      "config": {
+        "BLOCK_M": 64,
+        "BLOCK_N": 64,
+        "num_warps": 4,
+        "num_stages": 1,
+        "waves_per_eu": 1
+      },
+      "isa": {
+        "vgpr_count": 256,
+        "sgpr_count": 70,
+        "lds_bytes": 16384,
+        "scratch_bytes": 548,
+        "n_spills_meta": 137,
+        "spill_load_insns": 148,
+        "spill_store_insns": 163,
+        "total_spill_insns": 311,
+        "wmma_insns": 128,
+        "ds_lds_insns": 328,
+        "global_mem_insns": 104,
+        "waitcnt_insns": 311,
+        "total_insns": 3125,
+        "wmma_ratio_pct": 4.096,
+        "wavefront_size": 32,
+        "theoretical_waves_per_simd": 5,
+        "occupancy_pct": 31.25,
+        "occupancy_limiter": "vgpr"
+      },
+      "median_ms": 11.921,
+      "effective_tflops": 46.12
+    },
+    {
+      "config_id": "v3_BM128_BN32_W4_S1_WPE1",
+      "config": {
+        "BLOCK_M": 128,
+        "BLOCK_N": 32,
+        "num_warps": 4,
+        "num_stages": 1,
+        "waves_per_eu": 1
+      },
+      "isa": {
+        "vgpr_count": 256,
+        "sgpr_count": 64,
+        "lds_bytes": 32768,
+        "scratch_bytes": 820,
+        "n_spills_meta": 205,
+        "spill_load_insns": 190,
+        "spill_store_insns": 172,
+        "total_spill_insns": 362,
+        "wmma_insns": 128,
+        "ds_lds_insns": 192,
+        "global_mem_insns": 160,
+        "waitcnt_insns": 212,
+        "total_insns": 3442,
+        "wmma_ratio_pct": 3.719,
+        "wavefront_size": 32,
+        "theoretical_waves_per_simd": 4,
+        "occupancy_pct": 25.0,
+        "occupancy_limiter": "lds"
+      },
+      "median_ms": 11.831,
+      "effective_tflops": 46.47
+    },
+    {
+      "config_id": "v3_BM128_BN32_W8_S1_WPE1",
+      "config": {
+        "BLOCK_M": 128,
+        "BLOCK_N": 32,
+        "num_warps": 8,
+        "num_stages": 1,
+        "waves_per_eu": 1
+      },
+      "isa": {
+        "vgpr_count": 256,
+        "sgpr_count": 55,
+        "lds_bytes": 32768,
+        "scratch_bytes": 88,
+        "n_spills_meta": 22,
+        "spill_load_insns": 12,
+        "spill_store_insns": 14,
+        "total_spill_insns": 26,
+        "wmma_insns": 64,
+        "ds_lds_insns": 164,
+        "global_mem_insns": 80,
+        "waitcnt_insns": 121,
+        "total_insns": 1816,
+        "wmma_ratio_pct": 3.524,
+        "wavefront_size": 32,
+        "theoretical_waves_per_simd": 5,
+        "occupancy_pct": 31.25,
+        "occupancy_limiter": "vgpr"
+      },
+      "median_ms": 9.3335,
+      "effective_tflops": 58.9
+    },
+    {
+      "config_id": "v3_BM128_BN32_W8_S1_WPE2",
+      "config": {
+        "BLOCK_M": 128,
+        "BLOCK_N": 32,
+        "num_warps": 8,
+        "num_stages": 1,
+        "waves_per_eu": 2
+      },
+      "isa": {
+        "vgpr_count": 251,
+        "sgpr_count": 55,
+        "lds_bytes": 32768,
+        "scratch_bytes": 0,
+        "n_spills_meta": 0,
+        "spill_load_insns": 0,
+        "spill_store_insns": 0,
+        "total_spill_insns": 0,
+        "wmma_insns": 64,
+        "ds_lds_insns": 164,
+        "global_mem_insns": 80,
+        "waitcnt_insns": 103,
+        "total_insns": 1734,
+        "wmma_ratio_pct": 3.691,
+        "wavefront_size": 32,
+        "theoretical_waves_per_simd": 5,
+        "occupancy_pct": 31.25,
+        "occupancy_limiter": "vgpr"
+      },
+      "median_ms": 9.741,
+      "effective_tflops": 56.44
+    },
+    {
+      "config_id": "v3_BM128_BN64_W8_S1_WPE1",
+      "config": {
+        "BLOCK_M": 128,
+        "BLOCK_N": 64,
+        "num_warps": 8,
+        "num_stages": 1,
+        "waves_per_eu": 1
+      },
+      "isa": {
+        "vgpr_count": 256,
+        "sgpr_count": 71,
+        "lds_bytes": 32768,
+        "scratch_bytes": 436,
+        "n_spills_meta": 109,
+        "spill_load_insns": 120,
+        "spill_store_insns": 126,
+        "total_spill_insns": 246,
+        "wmma_insns": 128,
+        "ds_lds_insns": 304,
+        "global_mem_insns": 88,
+        "waitcnt_insns": 264,
+        "total_insns": 2990,
+        "wmma_ratio_pct": 4.281,
+        "wavefront_size": 32,
+        "theoretical_waves_per_simd": 5,
+        "occupancy_pct": 31.25,
+        "occupancy_limiter": "vgpr"
+      },
+      "median_ms": 12.5491,
+      "effective_tflops": 43.81
+    }
+  ]
+}

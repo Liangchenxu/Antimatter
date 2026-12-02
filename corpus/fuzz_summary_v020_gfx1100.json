@@ -1,0 +1,213 @@
+{
+  "schema_version": "antimatter.fuzz_summary.v2",
+  "generated_at_unix": 1796183553.4779267,
+  "base_seed": 20261202,
+  "backend": "triton_gfx1100_wave32",
+  "total_cases": 2255,
+  "edge_cases_captured": 445,
+  "verdict_counts": {
+    "PASS": 2252,
+    "PRECISION_DRIFT": 3
+  },
+  "by_target": {
+    "rmsnorm:fwd": {
+      "PASS": 210
+    },
+    "online_softmax:fwd": {
+      "PASS": 210
+    },
+    "rope:fwd": {
+      "PASS": 210
+    },
+    "flash_attention:fwd": {
+      "PASS": 102,
+      "PRECISION_DRIFT": 3
+    },
+    "paged_attention_decode:fwd": {
+      "PASS": 105
+    },
+    "swiglu:fwd": {
+      "PASS": 210
+    },
+    "online_cross_entropy:fwd": {
+      "PASS": 210
+    },
+    "int8_paged_flash_decode:fwd": {
+      "PASS": 105
+    },
+    "rmsnorm:bwd": {
+      "PASS": 178
+    },
+    "online_softmax:bwd": {
+      "PASS": 178
+    },
+    "rope:bwd": {
+      "PASS": 178
+    },
+    "swiglu:bwd": {
+      "PASS": 178
+    },
+    "online_cross_entropy:bwd": {
+      "PASS": 178
+    }
+  },
+  "by_dtype": {
+    "fp16": {
+      "PASS": 809
+    },
+    "bf16": {
+      "PASS": 798,
+      "PRECISION_DRIFT": 3
+    },
+    "fp32": {
+      "PASS": 645
+    }
+  },
+  "by_category": {
+    "non_pow2_shape": {
+      "PASS": 571
+    },
+    "subnormal_float": {
+      "PASS": 568
+    },
+    "large_stride": {
+      "PASS": 558
+    },
+    "extreme_range": {
+      "PASS": 555,
+      "PRECISION_DRIFT": 3
+    }
+  },
+  "worst_ulp_matrix": {
+    "rmsnorm:fwd": {
+      "fp16": 1,
+      "bf16": 1,
+      "fp32": 3
+    },
+    "online_softmax:fwd": {
+      "fp16": 1,
+      "bf16": 1,
+      "fp32": 59
+    },
+    "rope:fwd": {
+      "fp16": 0,
+      "bf16": 0,
+      "fp32": 413963
+    },
+    "flash_attention:fwd": {
+      "fp16": 2417,
+      "bf16": 67
+    },
+    "paged_attention_decode:fwd": {
+      "fp16": 1,
+      "bf16": 0
+    },
+    "swiglu:fwd": {
+      "fp16": 1,
+      "bf16": 0,
+      "fp32": 54415669
+    },
+    "online_cross_entropy:fwd": {
+      "fp16": 716439552,
+      "bf16": 2,
+      "fp32": 102
+    },
+    "int8_paged_flash_decode:fwd": {
+      "fp16": 1,
+      "bf16": 0
+    },
+    "rmsnorm:bwd": {
+      "fp16": 1,
+      "bf16": 32,
+      "fp32": 8387913
+    },
+    "online_softmax:bwd": {
+      "fp16": 2,
+      "bf16": 0,
+      "fp32": 843511211
+    },
+    "rope:bwd": {
+      "fp16": 0,
+      "bf16": 0,
+      "fp32": 388458
+    },
+    "swiglu:bwd": {
+      "fp16": 1,
+      "bf16": 1,
+      "fp32": 52155730
+    },
+    "online_cross_entropy:bwd": {
+      "fp16": 1,
+      "bf16": 1,
+      "fp32": 840095563
+    }
+  },
+  "worst_abs_err_matrix": {
+    "rmsnorm:fwd": {
+      "fp16": 0.007534152903460267,
+      "bf16": 0.029757916760248193,
+      "fp32": 1.1564442594647062e-06
+    },
+    "online_softmax:fwd": {
+      "fp16": 0.00024300634203566762,
+      "bf16": 0.0016270078474958094,
+      "fp32": 1.3874505921940283e-07
+    },
+    "rope:fwd": {
+      "fp16": 0.03122943639755249,
+      "bf16": 0.01560211181640625,
+      "fp32": 9.12360628717579e-05
+    },
+    "flash_attention:fwd": {
+      "fp16": 0.0011209488947732105,
+      "bf16": 0.4851875290995622
+    },
+    "paged_attention_decode:fwd": {
+      "fp16": 0.0005686070101562635,
+      "bf16": 0.1747424471872847
+    },
+    "swiglu:fwd": {
+      "fp16": 0.1048583984375,
+      "bf16": 0.030457778655984313,
+      "fp32": 0.00012162033817730844
+    },
+    "online_cross_entropy:fwd": {
+      "fp16": 6.044667458127151e-06,
+      "bf16": 1.2173292400774471e-06,
+      "fp32": 9.063655693353212e-05
+    },
+    "int8_paged_flash_decode:fwd": {
+      "fp16": 0.0009613037109375,
+      "bf16": 2.0
+    },
+    "rmsnorm:bwd": {
+      "fp16": 2.8726861088816804,
+      "bf16": 31.66015625,
+      "fp32": 0.0008201247110264376
+    },
+    "online_softmax:bwd": {
+      "fp16": 0.00018172736326960148,
+      "bf16": 0.0009562461636960506,
+      "fp32": 9.713951930041705e-08
+    },
+    "rope:bwd": {
+      "fp16": 0.03111940622329712,
+      "bf16": 0.015347480773925781,
+      "fp32": 8.935439836932346e-05
+    },
+    "swiglu:bwd": {
+      "fp16": 0.003480465002557054,
+      "bf16": 0.01561441914021433,
+      "fp32": 4.766179544368754e-06
+    },
+    "online_cross_entropy:bwd": {
+      "fp16": 0.0008316040034115346,
+      "bf16": 0.006660415040781409,
+      "fp32": 4.50303355905568e-05
+    }
+  },
+  "artifacts": {
+    "all_cases_jsonl": "fuzz_all_cases_v020_gfx1100.jsonl",
+    "edge_cases_jsonl": "edge_cases_v020_gfx1100.jsonl"
+  }
+}

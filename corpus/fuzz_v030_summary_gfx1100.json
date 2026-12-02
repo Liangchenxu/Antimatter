@@ -1,0 +1,37 @@
+{
+  "schema_version": "antimatter.fuzz_v030_summary.v1",
+  "total_cases": 240,
+  "total_pass": 240,
+  "by_operator": {
+    "flash_attention_v3": {
+      "total": 48,
+      "pass": 48,
+      "max_abs_err": 0.001083772818702311,
+      "max_ulp": 3185
+    },
+    "gqa_fp16_flash_decode": {
+      "total": 48,
+      "pass": 48,
+      "max_abs_err": 0.0006668905178646156,
+      "max_ulp": 1383
+    },
+    "gqa_int8_flash_decode": {
+      "total": 48,
+      "pass": 48,
+      "max_abs_err": 0.0009777647182100946,
+      "max_ulp": 2011
+    },
+    "fused_residual_rmsnorm": {
+      "total": 48,
+      "pass": 48,
+      "max_abs_err": 0.003752859758345828,
+      "max_ulp": 1
+    },
+    "chunked_lm_head_ce": {
+      "total": 48,
+      "pass": 48,
+      "max_abs_err": 0.0026676200208068934,
+      "max_ulp": 12097
+    }
+  }
+}
