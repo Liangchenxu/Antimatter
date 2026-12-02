@@ -29,3 +29,31 @@ def test_xerj_manifest_roundtrip_and_tamper_detection(tmp_path: Path):
     ok2, errs2 = verify_xerj_manifest(tmp_path)
     assert not ok2 and len(errs2) >= 1
     assert json.loads((cor_dir / "xerj_manifest.json").read_text(encoding="utf-8"))["artifact_count"] == 2
+
+
+def test_xerj_manifest_cross_platform_crlf_lf_consistency(tmp_path: Path):
+    res_dir = tmp_path / "results"
+    cor_dir = tmp_path / "corpus"
+    res_dir.mkdir()
+    cor_dir.mkdir()
+
+    csv_path = res_dir / "sample.csv"
+    jsonl_path = cor_dir / "sample.jsonl"
+    # 模拟 Windows CRLF 生成的文本产物
+    csv_path.write_bytes(b"col1,col2\r\n1,2\r\n3,4\r\n")
+    jsonl_path.write_bytes(b'{"id": 1}\r\n{"id": 2}\r\n')
+
+    manifest = build_xerj_manifest(tmp_path, results_dir=res_dir, corpus_dir=cor_dir)
+    assert manifest["artifact_count"] == 2
+    # 打包后磁盘上必须已经统一规范化为 LF
+    assert b"\r\n" not in csv_path.read_bytes()
+    assert b"\r\n" not in jsonl_path.read_bytes()
+    assert b"\r\n" not in (cor_dir / "xerj_manifest.json").read_bytes()
+
+    ok_lf, errs_lf = verify_xerj_manifest(tmp_path)
+    assert ok_lf and errs_lf == []
+
+    # 即使外部工具将其改回 CRLF，跨平台规范哈希校验依然保持一致
+    csv_path.write_bytes(b"col1,col2\r\n1,2\r\n3,4\r\n")
+    ok_crlf, errs_crlf = verify_xerj_manifest(tmp_path)
+    assert ok_crlf and errs_crlf == []

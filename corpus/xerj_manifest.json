@@ -47,7 +47,7 @@
       }
     }
   },
-  "generated_at_unix": 1796185875.3992014,
+  "generated_at_unix": 1796197687.919335,
   "reproducibility": {
     "probe_cmd": "antimatter probe --out results/hardware_fingerprint.json",
     "roofline_cmd": "antimatter roofline --out-dir results",
@@ -65,8 +65,8 @@
     {
       "group": "results",
       "path": "results/autotune_bandwidth_gfx1100_48g.csv",
-      "size_bytes": 6438,
-      "sha256": "b95093c956a70ae1c4ac69d0f144df6c9f097189e51af3ec35c2003e769c3a74"
+      "size_bytes": 6409,
+      "sha256": "9c1cfaf2041f6bb12ff8989babaf4a29b49c6dcdcf7795dfba85c3cc0812901e"
     },
     {
       "group": "results",
@@ -83,8 +83,8 @@
     {
       "group": "results",
       "path": "results/extreme_v030_gfx1100_48g.csv",
-      "size_bytes": 4399,
-      "sha256": "a092b89bb2443bd98fc8f8a21c11fe8f6f65245bc91b53692993996cd4b16124"
+      "size_bytes": 4375,
+      "sha256": "d52b1f6797be3d114162c95e6762374f87534d78fc807db3ded3d8c7c7ef4b13"
     },
     {
       "group": "results",
@@ -149,8 +149,8 @@
     {
       "group": "results",
       "path": "results/frontier_v020_gfx1100_48g.csv",
-      "size_bytes": 4360,
-      "sha256": "887c1b83f7ded32cb571ca4f376ec52ca8b46fa2d1243da8e9481b6288315129"
+      "size_bytes": 4334,
+      "sha256": "bdc56279c9dd0e32ecc0674728f8a213d3828f7385f1bde60366d19e8d8e12f4"
     },
     {
       "group": "results",
@@ -173,8 +173,8 @@
     {
       "group": "results",
       "path": "results/roofline_bandwidth_gfx1100_48g.csv",
-      "size_bytes": 4745,
-      "sha256": "a368426d5d226f40152a68b6e15061365300e534912d3f227b6188b7deecbc8a"
+      "size_bytes": 4712,
+      "sha256": "d6f3af6d8afa89e8587b18965128118b37fa068c2e0e2076ecd42c282110664e"
     },
     {
       "group": "results",
@@ -185,14 +185,14 @@
     {
       "group": "results",
       "path": "results/thermal_steady_state_gfx1100.csv",
-      "size_bytes": 965,
-      "sha256": "9b0931065ab17dea2669c5aaf9dee62a0064fae5af0325dc60d7166f12f3812e"
+      "size_bytes": 947,
+      "sha256": "cb0bd0e9d288180e76073d36d5ec99d5df7a52e5f6f9e9add0be39e30d61111e"
     },
     {
       "group": "results",
       "path": "results/transformer_e2e_46g_gfx1100.csv",
-      "size_bytes": 2622,
-      "sha256": "1392fe6f5513dd142c05ee21d15095f1d387fb8f7c9563e7b1fbee31dd50c2a9"
+      "size_bytes": 2604,
+      "sha256": "13d76187e23800ce6095c3b19e91d406161e01a1cba87100bd568e9a3373891c"
     },
     {
       "group": "corpus",

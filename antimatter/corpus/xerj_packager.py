@@ -18,17 +18,44 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from antimatter import __version__
 
+TEXT_ARTIFACT_SUFFIXES = frozenset({".csv", ".json", ".jsonl", ".txt", ".md"})
 
-def compute_sha256(path: Path) -> str:
-    """流式计算文件 SHA-256 十六进制摘要。"""
+
+def normalize_text_file_lf(path: Path) -> bool:
+    """将文本产物的换行符原地规范化为 LF (\\n)，返回是否发生修改。"""
+    if path.suffix.lower() not in TEXT_ARTIFACT_SUFFIXES:
+        return False
+    raw = path.read_bytes()
+    if b"\r\n" not in raw and b"\r" not in raw:
+        return False
+    normalized = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    path.write_bytes(normalized)
+    return True
+
+
+def compute_canonical_size_and_sha256(path: Path) -> Tuple[int, str]:
+    """计算跨平台一致的字节体积与 SHA-256 摘要（文本产物统一按 LF 字节流计算）。"""
     h = hashlib.sha256()
+    if path.suffix.lower() in TEXT_ARTIFACT_SUFFIXES:
+        normalized = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        h.update(normalized)
+        return len(normalized), h.hexdigest()
+
+    total_size = 0
     with path.open("rb") as f:
         while True:
             chunk = f.read(65536)
             if not chunk:
                 break
+            total_size += len(chunk)
             h.update(chunk)
-    return h.hexdigest()
+    return total_size, h.hexdigest()
+
+
+def compute_sha256(path: Path) -> str:
+    """计算跨平台一致的文件 SHA-256 十六进制摘要。"""
+    _, digest = compute_canonical_size_and_sha256(path)
+    return digest
 
 
 def build_xerj_manifest(
@@ -67,12 +94,14 @@ def build_xerj_manifest(
                 continue
             if p.name in (".gitkeep", out_path.name):
                 continue
+            normalize_text_file_lf(p)
             rel = p.resolve().relative_to(repo_root).as_posix()
+            canonical_size, canonical_sha = compute_canonical_size_and_sha256(p)
             entry: Dict[str, Any] = {
                 "group": base_label,
                 "path": rel,
-                "size_bytes": p.stat().st_size,
-                "sha256": compute_sha256(p),
+                "size_bytes": canonical_size,
+                "sha256": canonical_sha,
             }
             if p.suffix == ".jsonl":
                 with p.open("r", encoding="utf-8") as f:
@@ -116,10 +145,8 @@ def build_xerj_manifest(
     }
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    with out_path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     return manifest
 
 
@@ -141,10 +168,9 @@ def verify_xerj_manifest(
         if not fp.exists():
             errors.append(f"缺失文件: {rel}")
             continue
-        actual_size = fp.stat().st_size
+        actual_size, actual_sha = compute_canonical_size_and_sha256(fp)
         if actual_size != item["size_bytes"]:
             errors.append(f"体积不匹配 {rel}: 期望 {item['size_bytes']}, 实际 {actual_size}")
-        actual_sha = compute_sha256(fp)
         if actual_sha != item["sha256"]:
             errors.append(f"SHA-256 校验失败 {rel}")
 

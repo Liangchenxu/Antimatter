@@ -14,7 +14,7 @@
 ![GQA Decode](https://img.shields.io/badge/GQA_FP16_Decode-717.9_GB%2Fs_(83.1%25)-6C3483)
 ![46.2GB Graph](https://img.shields.io/badge/46.2GB_HIP_Graph-39.6%C3%97_vs_Eager-EE4C2C)
 ![Fuzz Verdicts](https://img.shields.io/badge/Wave32_Fuzz-2%2C495_Cases_%7C_0_Crash-brightgreen)
-![Tests](https://img.shields.io/badge/Tests-23%2F23_Passing_%7C_0_Skip-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-24%2F24_Passing_%7C_0_Skip-brightgreen)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
 **XERJ 语料标识**：`CORPUS LIANGCHENXU--ANTIMATTER` · **贡献者主页**：<https://hub.xerj.org/contributors/Liangchenxu> · **演进档案**：[v0.1.0](docs/releases/v0.1.0.md) | [v0.2.0](docs/releases/v0.2.0.md) | [v0.3.0](docs/releases/v0.3.0.md)
